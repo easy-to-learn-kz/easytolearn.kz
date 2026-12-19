@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="kk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогулка по графу · Easy to Learn</title>
+<meta name="description" content="Прогулка по графу: Easy to Learn кітабының тарауы (Комбинаторика, 4-деңгей). Теория, мысалдар және шешімдері бар есептер.">
+<meta name="author" content="Өтеу Қуаныш">
+<meta property="og:title" content="Прогулка по графу · Easy to Learn">
+<meta property="og:description" content="Прогулка по графу: Easy to Learn кітабының тарауы (Комбинаторика, 4-деңгей). Теория, мысалдар және шешімдері бар есептер.">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:image" content="https://easytolearn.kz/img/og.jpg">
+<meta property="og:image" content="https://easytolearn.kz/img/logo-512.png">
+<meta name="theme-color" content="#363C7C">
+<meta name="build" content="2026-12-19T16:42Z f78c82f">
+<link rel="alternate" hreflang="ru" href="https://easytolearn.kz/chapters/graph-walks/">
+<link rel="alternate" hreflang="en" href="https://easytolearn.kz/en/chapters/graph-walks/">
+<link rel="alternate" hreflang="x-default" href="https://easytolearn.kz/chapters/graph-walks/">
+<link rel="canonical" href="https://easytolearn.kz/chapters/graph-walks/">
+<link rel="icon" href="../../../img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../img/logo-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/logo-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-cyrillic-normal-var.woff2" crossorigin="">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/ptserif-cyrillic-normal-400.woff2" crossorigin="">
+<link rel="stylesheet" href="../../../assets/style.css?v=2612191642">
+<script async="" src="https://mc.yandex.ru/metrika/tag.js?id=115142903"></script><script>try{localStorage.removeItem('etol-theme')}catch(e){}</script>
+
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115142903","ym");ym(115142903,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115142903" style="position:absolute;left:-9999px;" alt=""></div></noscript>
+<style id="mjx-static">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-math {
+  display: inline-block;
+  text-align: left;
+  line-height: 0;
+  text-indent: 0;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 100%;
+  font-size-adjust: none;
+  letter-spacing: normal;
+  border-collapse: collapse;
+  word-wrap: normal;
+  word-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  padding: 1px 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="CHTML"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="CHTML"][display="true"] mjx-math {
+  padding: 0;
+}
+
+mjx-container[jax="CHTML"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="CHTML"][justify="right"] {
+  text-align: right;
+}
+
+mjx-mn {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c {
+  display: inline-block;
+}
+
+mjx-utext {
+  display: inline-block;
+  padding: .75em 0 .2em 0;
+}
+
+mjx-mfrac {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-frac {
+  display: inline-block;
+  vertical-align: 0.17em;
+  padding: 0 .22em;
+}
+
+mjx-frac[type="d"] {
+  vertical-align: .04em;
+}
+
+mjx-frac[delims] {
+  padding: 0 .1em;
+}
+
+mjx-frac[atop] {
+  padding: 0 .12em;
+}
+
+mjx-frac[atop][delims] {
+  padding: 0;
+}
+
+mjx-dtable {
+  display: inline-table;
+  width: 100%;
+}
+
+mjx-dtable > * {
+  font-size: 2000%;
+}
+
+mjx-dbox {
+  display: block;
+  font-size: 5%;
+}
+
+mjx-num {
+  display: block;
+  text-align: center;
+}
+
+mjx-den {
+  display: block;
+  text-align: center;
+}
+
+mjx-mfrac[bevelled] > mjx-num {
+  display: inline-block;
+}
+
+mjx-mfrac[bevelled] > mjx-den {
+  display: inline-block;
+}
+
+mjx-den[align="right"], mjx-num[align="right"] {
+  text-align: right;
+}
+
+mjx-den[align="left"], mjx-num[align="left"] {
+  text-align: left;
+}
+
+mjx-nstrut {
+  display: inline-block;
+  height: .054em;
+  width: 0;
+  vertical-align: -.054em;
+}
+
+mjx-nstrut[type="d"] {
+  height: .217em;
+  vertical-align: -.217em;
+}
+
+mjx-dstrut {
+  display: inline-block;
+  height: .505em;
+  width: 0;
+}
+
+mjx-dstrut[type="d"] {
+  height: .726em;
+}
+
+mjx-line {
+  display: block;
+  box-sizing: border-box;
+  min-height: 1px;
+  height: .06em;
+  border-top: .06em solid;
+  margin: .06em -.1em;
+  overflow: hidden;
+}
+
+mjx-line[type="d"] {
+  margin: .18em -.1em;
+}
+
+mjx-mrow {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mo {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-stretchy-h {
+  display: inline-table;
+  width: 100%;
+}
+
+mjx-stretchy-h > * {
+  display: table-cell;
+  width: 0;
+}
+
+mjx-stretchy-h > * > mjx-c {
+  display: inline-block;
+  transform: scalex(1.0000001);
+}
+
+mjx-stretchy-h > * > mjx-c::before {
+  display: inline-block;
+  width: initial;
+}
+
+mjx-stretchy-h > mjx-ext {
+  /* IE */ overflow: hidden;
+  /* others */ overflow: clip visible;
+  width: 100%;
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c::before {
+  transform: scalex(500);
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c {
+  width: 0;
+}
+
+mjx-stretchy-h > mjx-beg > mjx-c {
+  margin-right: -.1em;
+}
+
+mjx-stretchy-h > mjx-end > mjx-c {
+  margin-left: -.1em;
+}
+
+mjx-stretchy-v {
+  display: inline-block;
+}
+
+mjx-stretchy-v > * {
+  display: block;
+}
+
+mjx-stretchy-v > mjx-beg {
+  height: 0;
+}
+
+mjx-stretchy-v > mjx-end > mjx-c {
+  display: block;
+}
+
+mjx-stretchy-v > * > mjx-c {
+  transform: scaley(1.0000001);
+  transform-origin: left center;
+  overflow: hidden;
+}
+
+mjx-stretchy-v > mjx-ext {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0px solid transparent;
+  /* IE */ overflow: hidden;
+  /* others */ overflow: visible clip;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c::before {
+  width: initial;
+  box-sizing: border-box;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c {
+  transform: scaleY(500) translateY(.075em);
+  overflow: visible;
+}
+
+mjx-mark {
+  display: inline-block;
+  height: 0px;
+}
+
+mjx-mi {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mspace {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ { font-display: swap;
+  font-family: MJXZERO;
+  src: url("../../../assets/mathjax/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ { font-display: swap;
+  font-family: MJXTEX;
+  src: url("../../../assets/mathjax/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ { font-display: swap;
+  font-family: MJXTEX-B;
+  src: url("../../../assets/mathjax/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ { font-display: swap;
+  font-family: MJXTEX-I;
+  src: url("../../../assets/mathjax/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ { font-display: swap;
+  font-family: MJXTEX-MI;
+  src: url("../../../assets/mathjax/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ { font-display: swap;
+  font-family: MJXTEX-BI;
+  src: url("../../../assets/mathjax/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ { font-display: swap;
+  font-family: MJXTEX-S1;
+  src: url("../../../assets/mathjax/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ { font-display: swap;
+  font-family: MJXTEX-S2;
+  src: url("../../../assets/mathjax/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ { font-display: swap;
+  font-family: MJXTEX-S3;
+  src: url("../../../assets/mathjax/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ { font-display: swap;
+  font-family: MJXTEX-S4;
+  src: url("../../../assets/mathjax/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ { font-display: swap;
+  font-family: MJXTEX-A;
+  src: url("../../../assets/mathjax/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ { font-display: swap;
+  font-family: MJXTEX-C;
+  src: url("../../../assets/mathjax/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ { font-display: swap;
+  font-family: MJXTEX-CB;
+  src: url("../../../assets/mathjax/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ { font-display: swap;
+  font-family: MJXTEX-FR;
+  src: url("../../../assets/mathjax/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ { font-display: swap;
+  font-family: MJXTEX-FRB;
+  src: url("../../../assets/mathjax/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ { font-display: swap;
+  font-family: MJXTEX-SS;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ { font-display: swap;
+  font-family: MJXTEX-SSB;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ { font-display: swap;
+  font-family: MJXTEX-SSI;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ { font-display: swap;
+  font-family: MJXTEX-SC;
+  src: url("../../../assets/mathjax/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ { font-display: swap;
+  font-family: MJXTEX-T;
+  src: url("../../../assets/mathjax/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ { font-display: swap;
+  font-family: MJXTEX-V;
+  src: url("../../../assets/mathjax/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ { font-display: swap;
+  font-family: MJXTEX-VB;
+  src: url("../../../assets/mathjax/MathJax_Vector-Bold.woff") format("woff");
+}
+
+mjx-c.mjx-c34::before {
+  padding: 0.677em 0.5em 0 0;
+  content: "4";
+}
+
+mjx-c.mjx-c33::before {
+  padding: 0.665em 0.5em 0.022em 0;
+  content: "3";
+}
+
+mjx-c.mjx-c32::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "2";
+}
+
+mjx-c.mjx-c22C5::before {
+  padding: 0.31em 0.278em 0 0;
+  content: "\22C5";
+}
+
+mjx-c.mjx-c3D::before {
+  padding: 0.583em 0.778em 0.082em 0;
+  content: "=";
+}
+
+mjx-c.mjx-c36::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "6";
+}
+
+mjx-c.mjx-c20::before {
+  padding: 0 0.25em 0 0;
+  content: " ";
+}
+
+mjx-c.mjx-c31::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "1";
+}
+
+mjx-c.mjx-c39::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "9";
+}
+
+mjx-c.mjx-c1D44F.TEX-I::before {
+  padding: 0.694em 0.429em 0.011em 0;
+  content: "b";
+}
+
+mjx-c.mjx-c1D450.TEX-I::before {
+  padding: 0.442em 0.433em 0.011em 0;
+  content: "c";
+}
+
+mjx-c.mjx-c1D451.TEX-I::before {
+  padding: 0.694em 0.52em 0.01em 0;
+  content: "d";
+}
+
+mjx-c.mjx-c1D452.TEX-I::before {
+  padding: 0.442em 0.466em 0.011em 0;
+  content: "e";
+}
+
+mjx-c.mjx-c1D453.TEX-I::before {
+  padding: 0.705em 0.55em 0.205em 0;
+  content: "f";
+}
+
+mjx-c.mjx-c2C::before {
+  padding: 0.121em 0.278em 0.194em 0;
+  content: ",";
+}
+
+mjx-c.mjx-c35::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "5";
+}
+
+mjx-c.mjx-c37::before {
+  padding: 0.676em 0.5em 0.022em 0;
+  content: "7";
+}
+
+mjx-c.mjx-c38::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "8";
+}
+
+mjx-c.mjx-c30::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "0";
+}
+
+mjx-c.mjx-c1D454.TEX-I::before {
+  padding: 0.442em 0.477em 0.205em 0;
+  content: "g";
+}
+
+mjx-c.mjx-c1D458.TEX-I::before {
+  padding: 0.694em 0.521em 0.011em 0;
+  content: "k";
+}
+
+mjx-c.mjx-c21D2::before {
+  padding: 0.525em 1em 0.024em 0;
+  content: "\21D2";
+}
+
+mjx-c.mjx-c2B::before {
+  padding: 0.583em 0.778em 0.082em 0;
+  content: "+";
+}
+
+mjx-c.mjx-c3C::before {
+  padding: 0.54em 0.778em 0.04em 0;
+  content: "<";
+}
+
+mjx-c.mjx-c1D44B.TEX-I::before {
+  padding: 0.683em 0.852em 0 0;
+  content: "X";
+}
+
+mjx-c.mjx-c1D465.TEX-I::before {
+  padding: 0.442em 0.572em 0.011em 0;
+  content: "x";
+}
+
+mjx-c.mjx-c1D44E.TEX-I::before {
+  padding: 0.441em 0.529em 0.01em 0;
+  content: "a";
+}
+
+mjx-c.mjx-c1D434.TEX-I::before {
+  padding: 0.716em 0.75em 0 0;
+  content: "A";
+}
+
+mjx-c.mjx-c1D435.TEX-I::before {
+  padding: 0.683em 0.759em 0 0;
+  content: "B";
+}
+
+mjx-c.mjx-c2308.TEX-S3::before {
+  padding: 1.45em 0.583em 0.949em 0;
+  content: "\2308";
+}
+
+mjx-c.mjx-c2309.TEX-S3::before {
+  padding: 1.45em 0.583em 0.949em 0;
+  content: "\2309";
+}
+</style></head>
+<body class="chpage">
+<div class="pl" aria-hidden="true"></div>
+<a class="skip" href="#main">Мазмұнға өту</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="../../../kk/./"><img class="hexlogo" src="../../../img/logo.svg" width="36" height="36" alt=""><span>Easy&nbsp;to&nbsp;Learn</span></a>
+    <nav class="langs" aria-label="Тіл"><a href="../../../chapters/graph-walks/" hreflang="ru" lang="ru" title="Русский">ru</a><a href="../../../kk/chapters/graph-walks/" hreflang="kk" lang="kk" title="Қазақша" aria-current="true">kk</a><a href="../../../en/chapters/graph-walks/" hreflang="en" lang="en" title="English">en</a></nav>
+    <button class="burger" aria-expanded="false" aria-controls="nav" data-open="Мәзір" data-close="Жабу"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-t">Мәзір</span></button>
+    <nav class="nav" id="nav"><a href="../../../kk/">Басты бет</a><a href="../../../kk/chapters/" class="active">Оқу</a><a href="../../../kk/authors/">Авторлар</a><a class="nav-dl" href="../../../files/EasyToLearn-ru.pdf" download="">Жүктеу</a><a class="nav-gh" href="https://github.com/easy-to-learn-kz/book" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><span>GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="chapter-wrap wrap">
+<aside class="toc"><div class="toc-in"><b>Тарауда</b><a href="#s-цели">Цели:</a><a href="#s-одни-из-основных-терминов-в-графах">Одни из основных терминов в графах</a><a href="#problems-1">Задачи</a><a href="#sources">Источники</a><a class="toc-pdf" href="../../../files/chapters/graph-walks.pdf">Тарау PDF-і</a></div></aside>
+<article class="chapter" data-ch="graph-walks">
+<nav class="crumbs"><a href="../../">Басты бет</a> / <a href="../">Мазмұны</a> / Комбинаторика</nav>
+<header class="ch-head">
+  <div class="ch-tags"><span class="ch-no">16-тарау</span><span class="lvl lvl-4" title="Күрделілік деңгейі: 10-нан 4">4-деңгей</span><span class="sec-tag sec-combinatorics">Комбинаторика</span></div>
+  <h1 lang="ru">Прогулка по графу</h1>
+  <p class="byline">Авторы: <span lang="ru">Мусин Салим</span> <span class="upd">· жаңартылды: 15.12.2026</span></p>
+  <div class="ch-actions">
+    <a class="btn btn-err sm" href="https://github.com/easy-to-learn-kz/book/issues/new?title=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%B5%20%22%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D0%B3%D1%80%D0%B0%D1%84%D1%83%22%20%28kk%29&amp;body=%D0%93%D0%BB%D0%B0%D0%B2%D0%B0%3A%20%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D0%B3%D1%80%D0%B0%D1%84%D1%83%0A%D0%9D%D0%BE%D0%BC%D0%B5%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%3A%0A" rel="noopener"><span class="err-ico" aria-hidden="true">!</span>Қате туралы хабарлау</a>
+    <a class="btn btn-ghost sm" href="../../../files/chapters/graph-walks.pdf" download=""><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 011 1v9.6l3.3-3.3a1 1 0 111.4 1.4l-5 5a1 1 0 01-1.4 0l-5-5a1 1 0 111.4-1.4L11 13.6V4a1 1 0 011-1zM5 19h14a1 1 0 110 2H5a1 1 0 110-2z"></path></svg>Тарау PDF-і <small>0,7 МБ</small></a>
+    <a class="btn btn-ghost sm" href="https://github.com/easy-to-learn-kz/book/blob/main/combinatorics/graph-walks/ru/Graph.tex">Бастапқы мәтін</a>
+  </div>
+</header>
+<p class="tr-note">Бұл тарау әлі қазақ тіліне аударылмаған, төменде орысша мәтін. <a href="../../translate/">Аударуға көмектес</a></p><div class="prose tex" lang="ru"><blockquote class="epigraph"><p>Истоки теории графов скромны и даже легкомысленны.</p><span class="who">— Норман Линстед Биггс</span></blockquote>
+<figure class="chcover"><p><img class="pic" src="../../../chapters/graph-walks/f01-ff9a49.webp" alt="" loading="lazy" decoding="async" width="1080" height="800" style="width:100%;max-width:min(100%,1080px)"></p></figure>
+<h2 class="sect" id="s-цели">Цели:</h2>
+<ol><li>Узнать, что такое <em>висячая вершина</em>, <em>цикл</em>, <em>дерево</em> и т.д.</li><li>Понять принцип применения графов.</li><li>Решить все задачи.</li><li>Получить удовольствие от изучения:)</li></ol>
+<div class="center"><p><img class="pic" src="../../../chapters/graph-walks/f02-f59fde.webp" alt="" loading="lazy" decoding="async" width="1100" height="619" style="width:100%;max-width:min(100%,1100px)"></p></div>
+<p>Итак, начнём.</p>
+<p><a id="t-graph" class="anchor"></a><strong>Граф</strong> – это математическая абстракция, которая представляет собой набор объектов, обладающих парными связями.</p>
+<p>В графе есть <em>вершины</em> (объекты) и <em>рёбра</em> (связи).</p>
+<p>Число <em>рёбер</em> соединённых с <em>вершиной</em> называют <strong>степенью вершины</strong>.</p>
+<p>Даже ваше общение с другом/подругой/коллегой можно представить в виде графа. Он будет выглядеть как прямая, концами которой будете являться вы и ваш собеседник соответственно.</p>
+<p><strong>Рассмотрим <a id="t-graph-0" class="anchor"></a>простейший пример:</strong></p>
+<p>В классе учатся <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></mjx-assistive-mml></mjx-container> девочки и каждая дружит с каждой. Сколько всего связей есть между подружками?</p>
+<p>Достаточно элементарная задача, каждая девочка дружит с тремя другими, поэтому <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></mjx-assistive-mml></mjx-container> умножаем на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container>, а потом делим на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container>, потому что каждую дружбу считали дважды. В итоге получается ответ:</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mfrac><mjx-frac type="d"><mjx-num><mjx-nstrut type="d"></mjx-nstrut><mjx-mrow><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-mrow></mjx-num><mjx-dbox><mjx-dtable><mjx-line type="d"></mjx-line><mjx-row><mjx-den><mjx-dstrut type="d"></mjx-dstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mn>4</mn><mo>⋅</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn></math></mjx-assistive-mml></mjx-container></div>
+<p>Всё, задача решена, расходимся, но мы же не за этим рассматриваем этот пример. У нас есть <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></mjx-assistive-mml></mjx-container> подруги, т.е. наши <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></mjx-assistive-mml></mjx-container> <em>вершины</em>, а дружбы между девочками это и есть наши <em>рёбра</em>. Тогда задача просто просит посчитать количество рёбер в нашем новопостроенном графе, а дальше решение идёт как выше. Зная, что степени всех вершин равны можно вывести законодательную формулу:</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" style="margin-left: 0px; margin-right: 0px;" class="MJX-TEX" aria-hidden="true"><mjx-mfrac><mjx-frac type="d"><mjx-num><mjx-nstrut type="d"></mjx-nstrut><mjx-mrow><mjx-mtext class="mjx-n"><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">к</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">о</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">л</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ч</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">с</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">т</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">о</mjx-utext><mjx-c class="mjx-c20"></mjx-c><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">р</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ш</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext></mjx-mtext><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-mtext class="mjx-n" space="3"><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">с</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">т</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">п</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ь</mjx-utext><mjx-c class="mjx-c20"></mjx-c><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">р</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ш</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ы</mjx-utext></mjx-mtext></mjx-mrow></mjx-num><mjx-dbox><mjx-dtable><mjx-line type="d"></mjx-line><mjx-row><mjx-den><mjx-dstrut type="d"></mjx-dstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mtext>количество вершин</mtext><mo>⋅</mo><mtext>степень вершины</mtext></mrow><mn>2</mn></mfrac></math></mjx-assistive-mml></mjx-container></div>
+<p>Мы не просто решили задачу, а ещё и вывели полезную формулу для задач подобного типа.</p>
+<h2 class="sect" id="s-одни-из-основных-терминов-в-графах">Одни из основных терминов в графах</h2>
+<p><a id="t-terminal-vertice" class="anchor"></a><strong>Висячая вершина</strong> – <em>вершина</em> имеющая <em>степень</em> <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Например, если мы начнём строить граф сверху, и будем строить путь вниз, то когда мы закончим нижняя <em>вершина</em> будет <strong>висячей</strong>. На картинке ниже <strong>висячими</strong> будут вершины с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>13</mn></math></mjx-assistive-mml></mjx-container> по <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>19</mn></math></mjx-assistive-mml></mjx-container>.</p>
+<div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f03-b31877.svg" alt="" loading="lazy" decoding="async" width="302" height="243" style="max-width:100%;width:302px"></div></div>
+<p><a id="t-cycle" class="anchor"></a><strong>Цикл</strong> – это не самопересекающийся по <em>рёбрам путь</em>, у которого последняя <em>вершина</em> и первая совпадают. Если простыми словами, то это замкнутая сеть, которая начинается и заканчивается в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> точке.</p>
+<p><em>Граф</em>, который сам является циклом, называется <strong>граф-цикл</strong>.</p>
+<p>На картинке ниже пути <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D450 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D451 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mi>c</mi><mi>d</mi></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D451 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D452 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D453 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi>e</mi><mi>f</mi></math></mjx-assistive-mml></mjx-container> являются циклами.</p>
+<div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f04-6c36ee.svg" alt="" loading="lazy" decoding="async" width="254" height="296" style="max-width:100%;width:254px"></div></div>
+<p><a id="t-tree" class="anchor"></a><strong>Дерево</strong> – это <em>связный ациклический граф</em>.</p>
+<p>Пошагово объясним, с понятием <em>граф</em> вы уже знакомы.</p>
+<p>Посмотрим на второе слово: <em>ациклический</em>, что означает отсутствие в нём <a href="#t-cycle">цикла</a>, а <em>связный</em> означает то, что из любой вершины есть путь в любую другую.</p>
+<div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f05-c3e06a.svg" alt="" loading="lazy" decoding="async" width="260" height="316" style="max-width:100%;width:260px"></div></div>
+<p>Отличный способ понять или закрепить что-то, что не поняли – это посмотреть пример. Решим пару очень интересных задач и вам будет легче ориентироваться при решении упражнений.</p>
+<div class="example-h">Пример 1</div>
+<p>В стране города называются <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c34"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c36"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c37"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c38"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mstyle><mjx-mspace style="width: 0.167em;"></mjx-mspace></mjx-mstyle><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>2</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>3</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>4</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>5</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>6</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>7</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>8</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mn>9</mn></math></mjx-assistive-mml></mjx-container>. Между городами проложены авиалинии тогда и только тогда, когда их названия образуют двузначное число, делящееся на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container>.</p>
+<figure class="wrapfig" style="max-width:29%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f06-444a90.svg" alt="" loading="lazy" decoding="async" width="152" height="150" style="max-width:100%;width:152px"></div></figure>
+<p>Например: из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> можно прилететь в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container>, т.к. образуется <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>12</mn></math></mjx-assistive-mml></mjx-container>, а из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></mjx-assistive-mml></mjx-container> уже нельзя добраться, т.к. <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>16</mn></math></mjx-assistive-mml></mjx-container> не делится на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container>. Возможно ли добраться с пересадками из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></mjx-assistive-mml></mjx-container>?</p>
+<p>По <a href="../divisibility/#t-divisibility">признаку делимости на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container></a>, можно просто смотреть на сумму чисел в названиях городов. Нарисуем <a href="#t-graph">граф</a> (рисунок справа). Заметим, что из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> можно попасть в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></mjx-assistive-mml></mjx-container>, из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></mjx-assistive-mml></mjx-container> только в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></mjx-assistive-mml></mjx-container>, а из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></mjx-assistive-mml></mjx-container> в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></mjx-assistive-mml></mjx-container>. Т.е. эти <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> вершины образуют свой граф, который не связан с остальными вершинами, поэтому из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> нельзя попасть в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></mjx-assistive-mml></mjx-container>.</p>
+<div class="example-h">Пример 2</div>
+<p>В классе детей больше <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>30</mn></math></mjx-assistive-mml></mjx-container>, но меньше <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>40</mn></math></mjx-assistive-mml></mjx-container>. Известно, что каждый мальчик дружит с тремя девочками, а каждая девочка с пятью мальчиками. Сколько детей в классе?</p>
+<figure class="wrapfig" style="max-width:25%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f07-e204af.svg" alt="" loading="lazy" decoding="async" width="139" height="146" style="max-width:100%;width:139px"></div></figure>
+<p>Пусть мальчиков <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math></mjx-assistive-mml></mjx-container>, девочек <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D454 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math></mjx-assistive-mml></mjx-container>, а всего детей – <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container>. Построим <a href="#t-graph">граф</a> знакомств и будем игнорировать знакомства мальчиков с другими мальчиками, аналогично для девушек. Посчитаем количество рёбер между девочками и мальчиками. С одной стороны оно равно <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mi>b</mi></math></mjx-assistive-mml></mjx-container> (каждый мальчик знаком с тремя девочками), а с другой <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D454 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn><mi>g</mi></math></mjx-assistive-mml></mjx-container> (каждая девочка знакома с пятью мальчиками), поэтому выходит равенство:</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D454 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c21D2"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c38"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D454 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44F TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c35"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>3</mn><mi>b</mi><mo>=</mo><mn>5</mn><mi>g</mi><mo stretchy="false">⇒</mo><mn>8</mn><mi>b</mi><mo>=</mo><mn>5</mn><mi>g</mi><mo>+</mo><mn>5</mn><mi>b</mi><mo>=</mo><mn>5</mn><mi>k</mi></math></mjx-assistive-mml></mjx-container></div>
+<p>Т.к. <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c35"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c38"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn></math></mjx-assistive-mml></mjx-container> – взаимно просты, то <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container> делится на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c38"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>8</mn></math></mjx-assistive-mml></mjx-container>, при этом из условия известно, что <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3C"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="4"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3C"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c34"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>30</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mn>40</mn></math></mjx-assistive-mml></mjx-container>, поэтому <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c33"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><mo>=</mo><mn>32</mn></math></mjx-assistive-mml></mjx-container>.</p>
+<div class="example-h">Пример 3</div>
+<p>В системе связи Beeline, состоящей из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2001</mn></math></mjx-assistive-mml></mjx-container> абонента, каждый абонент связан ровно с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></mjx-assistive-mml></mjx-container> другими. Определите все возможные значения <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Построим <a href="#t-graph">граф</a> абонентов. Из <a href="#t-graph-0"><strong>простейшего примера</strong></a> известно, что в этом случае количество рёбер считается по формуле:</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mfrac><mjx-frac type="d"><mjx-num><mjx-nstrut type="d"></mjx-nstrut><mjx-mrow><mjx-mtext class="mjx-n"><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">к</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">о</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">л</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ч</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">с</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">т</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">о</mjx-utext><mjx-c class="mjx-c20"></mjx-c><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">р</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ш</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext></mjx-mtext><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-mtext class="mjx-n" space="3"><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">с</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">т</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">п</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ь</mjx-utext><mjx-c class="mjx-c20"></mjx-c><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">в</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">е</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">р</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ш</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">и</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">н</mjx-utext><mjx-utext variant="normal" style="font-size: 88.5%; padding: 0.848em 0px 0.226em; font-family: MJXZERO, serif;">ы</mjx-utext></mjx-mtext></mjx-mrow></mjx-num><mjx-dbox><mjx-dtable><mjx-line type="d"></mjx-line><mjx-row><mjx-den><mjx-dstrut type="d"></mjx-dstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mfrac space="4"><mjx-frac type="d"><mjx-num><mjx-nstrut type="d"></mjx-nstrut><mjx-mrow><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="3"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi></mjx-mrow></mjx-num><mjx-dbox><mjx-dtable><mjx-line type="d"></mjx-line><mjx-row><mjx-den><mjx-dstrut type="d"></mjx-dstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mtext>количество вершин</mtext><mo>⋅</mo><mtext>степень вершины</mtext></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2001</mn><mo>⋅</mo><mi>X</mi></mrow><mn>2</mn></mfrac></math></mjx-assistive-mml></mjx-container></div>
+<figure class="wrapfig" style="max-width:30%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f08-17d2d1.svg" alt="" loading="lazy" decoding="async" width="158" height="129" style="max-width:100%;width:158px"></div></figure>
+<p>Т.к. количество рёбер – натуральное число, то <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></mjx-assistive-mml></mjx-container> должен делиться на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container>. Докажем, что все чётные <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math></mjx-assistive-mml></mjx-container> от <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math></mjx-assistive-mml></mjx-container> до <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2000</mn></math></mjx-assistive-mml></mjx-container> подходят. Пусть <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44B TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi><mo>=</mo><mn>2</mn><mi>x</mi></math></mjx-assistive-mml></mjx-container>, расположим абонентов на окружности и соединим каждого с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container> следующими и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container> предыдущими, на картинке справа можно удостовериться, что это работает.</p>
+<h2 class="block-h" id="problems-1">Задачи</h2><div class="sol-tools"><p class="sol-note">Решения скрыты, чтобы сначала подумать самому.</p><button class="btn btn-ghost sm" data-all="open">Показать все решения</button><button class="btn btn-ghost sm" data-all="close">Скрыть все решения</button></div>
+<a id="t-graph-1" class="anchor"></a>
+<div class="problem" id="p1-1"><div class="pbody"><p><span class="pno">№1.</span> Докажите, что в дереве есть висячая вершина (<a id="t-leaf" class="anchor"></a><em>лист</em>).</p></div><span class="src">problems.ru 30786</span><details class="sol" id="s1-1"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Начнём путь в какой-нибудь вершине и будем идти по рёбрам не проходя по одним и тем же дважды, т.к. в <a href="#t-tree">дереве</a> нет <a href="#t-cycle">циклов</a>, то каждый ход мы будем переходить на новую вершину, следовательно когда-то придём к концу это и будет <a href="#t-terminal-vertice">висячей вершиной</a>.</p></div></details></div>
+<a id="t-graph-2" class="anchor"></a>
+<div class="problem" id="p1-2"><div class="pbody"><p><span class="pno">№2.</span> Докажите, что из связного графа можно удалить несколько рёбер так, чтобы он стал деревом (<a id="t-spanning-tree" class="anchor"></a><em>остовное дерево</em>).</p></div><span class="src">problems.ru 31098</span><details class="sol" id="s1-2"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><div class="mpf"></div><figure class="wrapfig" style="max-width:25%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f10-558ef8.svg" alt="" loading="lazy" decoding="async" width="148" height="146" style="max-width:100%;width:148px"></div></figure><p>Если в графе есть <a href="#t-cycle">цикл</a> рассмотрим его (рисунок справа). Можно заметить, что если удалить ребро <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math></mjx-assistive-mml></mjx-container>, то связности граф не потеряет. Будем продолжать этот процесс, пока не закончим (он конечен, т.к. с каждым действием количество рёбер уменьшается), тогда он будет связным и не будет содержать <a href="#t-cycle">циклов</a>, т.е. являться <a href="#t-tree">деревом</a>.</p></div></details></div>
+<a id="t-graph-3" class="anchor"></a>
+<div class="problem" id="p1-3"><div class="pbody"><p><span class="pno">№3.</span> Докажите, что в дереве рёбер на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> меньше, чем вершин.</p></div><span class="src">problems.ru 31098</span><details class="sol" id="s1-3"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><div class="mpf"></div><p>Будем восстанавливать <a href="#t-tree">дерево</a>. Рассмотрим какую-то <br> вершину: все рёбра, которые из неё выходят создают новые вершины, если бы они вышли бы в уже восстановленную вершину, то образовался бы <a href="#t-cycle">цикл</a>, поэтому с каждым новым ребром появляется новая вершина, откуда и выходит связь.</p></div></details></div>
+<div class="problem" id="p1-4"><div class="pbody"><p><span class="pno">№4.</span> Докажите, что в дереве хотя бы два листа.</p></div><span class="src">problems.ru 31098</span><details class="sol" id="s1-4"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Хотя бы один <a href="#t-leaf">листик</a> в <a href="#t-tree">дереве</a> есть, начнём путь в нём и как в решении <a href="#t-graph-1"><span class="c-black"><strong>№1.</strong></span></a> придём в конец он и будет вторым <a href="#t-leaf"><em>листом</em></a>.</p></div></details></div>
+<div class="problem" id="p1-5"><div class="pbody"><p><span class="pno">№5.</span> Докажите, что если в связном графе рёбер на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> меньше, чем вершин, то он является деревом.</p></div><span class="src">problems.ru 30790</span><details class="sol" id="s1-5"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Если бы в графе существовал бы <a href="#t-cycle">цикл</a>, то можно было бы произвести операцию как в решении <a href="#t-graph-2"><span class="c-black"><strong>№2.</strong></span></a>, но это противоречило бы <a href="#t-graph-3"><span class="c-black"><strong>№3.</strong></span></a>, поэтому <a href="#t-cycle">цикла</a> в нём нет следовательно он является <a href="#t-tree">деревом</a>.</p></div></details></div>
+<div class="problem" id="p1-6"><div class="pbody"><p><span class="pno">№6.</span> За круглым столом сидят <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c34"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>40</mn></math></mjx-assistive-mml></mjx-container> человек. Может ли случиться, что у любых двух из них, между которыми сидит чётное число человек, есть общий знакомый за столом, а между которыми сидит нечётное число – нет?</p></div><span class="src">Эйлер 2011/Закл/1/2</span><details class="sol" id="s1-6"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Допустим, людей удалось рассадить. Пронумеруем их по часовой стрелке. Заметим, что если у двух человек одинаковая чётность номеров, то между ними сидит нечётное число людей.</p>
+<p>Если бы кто-то был знаком с двумя людьми одинаковой чётности, то он был бы их общим знакомым, а между ними сидит нечётное число людей. Значит, каждый знаком не более чем с одним человеком каждой чётности, то есть не более чем с двумя людьми.</p>
+<p>Рассмотрим одного человека, назовём его <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>. Через чётное число мест от <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> сидят <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>20</mn></math></mjx-assistive-mml></mjx-container> человек, и у всех них одинаковая чётность номеров. С каждым из них у <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> должен быть общий знакомый, то есть кто-то из знакомых <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>. Знакомых у <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> не больше двух, и каждый из них знаком не более чем с одним из этих <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>20</mn></math></mjx-assistive-mml></mjx-container> человек. Поэтому общий знакомый с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> есть не более чем у двух из них, из чего исходит противоречие.</p></div></details></div>
+<div class="problem" id="p1-7"><div class="pbody"><p><span class="pno">№7.</span> В некотором государстве система авиалиний устроена так, что любой город соединён авиалиниями не более чем с тремя другими и из любого города в любой другой можно перелететь, сделав не более одной пересадки. Какое наибольшее число городов может быть в этом государстве?</p></div><span class="src">Матрегата 2011/12/11/4.3</span><details class="sol" id="s1-7"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Очевидно переведём задачу на язык графов: вершины соответствуют городам, а рёбра – авиалиниям между ними. Тогда условие означает, что степень каждой вершины не превышает <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container>, и из любой вершины в любую другую существует путь длиной не более двух рёбер.</p>
+<figure class="wrapfig" style="max-width:22%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f11-3e3b8e.svg" alt="" loading="lazy" decoding="async" width="85" height="157" style="max-width:100%;width:85px"></div></figure>
+<div class="mpf"><p>Теперь рассмотрим произвольную вершину <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>. Из неё выходит не более трёх рёбер. Рассмотрим вершины, в которые ведут эти рёбра. Из каждой такой вершины может выходить не более двух новых рёбер (то есть рёбер, не ведущих обратно в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>), а это значит, что общее количество вершин в графе не превышает <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c33"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>10</mn></math></mjx-assistive-mml></mjx-container> (рисунок справа показывает этот подсчёт). Пример графа ровно с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> вершинами&nbsp;— граф Петерсена ниже.</p></div></div></details></div>
+<div class="problem" id="p1-8"><div class="pbody"><p><span class="pno">№8.</span> У каждого из депутатов парламента не более трёх противников (Если депутат <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> – противник депутата <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></mjx-assistive-mml></mjx-container>, то депутат <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></mjx-assistive-mml></mjx-container> – противник депутата <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>). Докажите, что депутатов можно разбить на две палаты так, что каждый депутат будет иметь не более одного противника в своей палате.</p></div><span class="src">Всесоюзная 1979/8/3</span><details class="sol" id="s1-8"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><div class="box fact"><div class="box-t">Интересный факт</div><div class="box-c"><div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f12-94bd8d.svg" alt="" loading="lazy" decoding="async" width="316" height="302" style="max-width:100%;width:316px"></div></div>
+<p>На рисунке выше изображён граф, на котором оценка достигается: у него <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> вершин, степень каждой равна <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container>, и из любой вершины в любую другую можно пройти не более чем по двум рёбрам. Этот граф называется <strong>графом <em>Петерсена</em></strong> (и фамилия <em>Петерсен</em> здесь вовсе не связана с географией!).</p>
+<p><strong>Граф <em>Петерсена</em></strong> интересен тем, что при внешней простоте он обладает множеством необычных свойств. Его часто используют как пример или контрпример в задачах по теории графов, а также как удобную модель для обсуждения самых разных тем этой области математики.</p></div></div><p>Также переведём задачу в граф, где в роли вершин будут выступать депутаты, а в роли рёбер – вражда. Тогда условие говорит, что у каждой вершины степень не больше трёх.</p>
+<p>Разобьём депутатов на две палаты произвольно. Если у какого-то депутата в своей палате хотя бы два противника, переведём его в другую палату: там у него не больше одного противника (всего их не больше трёх). При этом число пар противников, сидящих в одной палате, уменьшится хотя бы на <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container>. Это число&nbsp;— неотрицательное целое, поэтому процесс не может продолжаться бесконечно, и в какой-то момент у каждого депутата в своей палате останется не больше одного противника.</p></div></details></div>
+<div class="problem" id="p1-9"><div class="pbody"><p><span class="pno">№9.</span> Любимым занятием малолетнего хулигана Арнура во время прогулки по парку является лазание через заборы и живые изгороди. Может ли Арнур во время прогулки по парку и его окрестностям зайти в парк через один вход, перелезть через каждую из <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>16</mn></math></mjx-assistive-mml></mjx-container> изгородей ровно один раз и выйти через другой вход? (Схема парка изображена на рисунке ниже)</p>
+<div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f09-3329e8.svg" alt="" loading="lazy" decoding="async" width="401" height="295" style="max-width:100%;width:401px"></div></div>
+<p><strong>Маленькая ремарка по задаче:</strong> Арнур гарантированно сможет это сделать, причём не единственным способом, так что вам достаточно лишь привести пример. Доказательство, почему он сможет это сделать, будет ждать вас дальше по книжке!</p></div><details class="sol" id="s1-9"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><div class="center"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f13-8acb9a.svg" alt="" loading="lazy" decoding="async" width="550" height="345" style="max-width:100%;width:550px"></div></div></div></details></div>
+<div class="problem" id="p1-10"><div class="pbody"><p><span class="pno">№10.</span> В одной стране каждая пара городов соединена только одним транспортным маршрутом: или железнодорожным, или автобусным. Докажите, что существует вид транспорта, которым можно доехать из любого города страны в любой другой (возможно с пересадками).</p></div><span class="src">problems.ru 30814</span><details class="sol" id="s1-10"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Вершины – города, <span class="c-blue">синие</span> рёбра – автобусные маршруты, <span class="c-red">красные</span> рёбра – железнодорожные.</p>
+<p>Рассмотрим <span class="c-blue">синий</span> граф. Если он связный, то утверждение очевидно. Если же нет, то он распадается на несколько меньших связных подграфов (<em>компонент связности</em>).</p>
+<p>Возьмём вершину <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> в одной из таких компонент. Если из неё нет синего <span class="c-blue">ребра</span>, то выходит <span class="c-red">красное</span>. Тогда все вершины, лежащие в других компонентах <span class="c-blue">синего</span> графа, соединены с <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> <span class="c-red">красными</span> рёбрами. Аналогичное рассуждение работает для всех вершин этой компоненты. Следовательно, <span class="c-red">красный</span> граф является связным.</p></div></details></div>
+<div class="problem" id="p1-11"><div class="pbody"><p><span class="pno">№11.</span> Докажите, что среди любых <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></mjx-assistive-mml></mjx-container> человек всегда есть тройка попарно знакомых, либо попарно незнакомых.</p></div><span class="src">problems.ru 21995</span><details class="sol" id="s1-11"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Люди – вершины, знакомства – <span class="c-blue">синие</span> рёбра, незнакомства – <span class="c-red">красные</span>.</p>
+<figure class="wrapfig" style="max-width:25%"><div class="fig"><img class="asy" src="../../../chapters/graph-walks/f14-eb7a68.svg" alt="" loading="lazy" decoding="async" width="136" height="155" style="max-width:100%;width:136px"></div></figure>
+<div class="mpf"><p>По <a href="../pigeonhole-principle/#t-pigeonhole-principle">принципу Дирихле</a> из каждой вершины выходит хотя бы <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> ребра одного цвета. Рассмотрим вершину <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></mjx-assistive-mml></mjx-container> вершины, соединённые с ней рёбрами этого цвета.</p>
+<p>Если между ними есть ребро того же цвета, то вместе с вершиной <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> оно образует одноцветный треугольник, и утверждение доказано. Если же таких рёбер нет, то эти три вершины соединены между собой рёбрами другого цвета и, следовательно, сами образуют одноцветный треугольник.</p></div></div></details></div>
+<div class="problem" id="p1-12"><div class="pbody"><p><span class="pno">№12.</span> Каждый день в течение одного квартала (<mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>92</mn></math></mjx-assistive-mml></mjx-container> дня) авиакомпания выполняла по десять рейсов. Причём за сутки каждый самолёт выполнял не более одного рейса. Известно, что среди рейсов любых двух дней имеется один и только один самолёт, летавший в эти дни. Докажите, что имеется самолёт, летавший во все дни квартала.</p></div><span class="src">Казахстан 1999/обл/9/7</span><details class="sol" id="s1-12"><summary><span class="t-open">Показать решение</span><span class="t-close">Скрыть решение</span></summary><div class="sol-c"><p>Рассмотрим <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> самолётов, летавших в первый день. По <a href="../pigeonhole-principle/#t-pigeonhole-principle">принципу Дирихле</a> хотя бы один из них летал ещё как минимум в <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> других дней, ведь</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mrow><mjx-mo class="mjx-s3"><mjx-c class="mjx-c2308 TEX-S3"></mjx-c></mjx-mo><mjx-mfrac><mjx-frac type="d"><mjx-num><mjx-nstrut type="d"></mjx-nstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c39"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-num><mjx-dbox><mjx-dtable><mjx-line type="d"></mjx-line><mjx-row><mjx-den><mjx-dstrut type="d"></mjx-dstrut><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-den></mjx-row></mjx-dtable></mjx-dbox></mjx-frac></mjx-mfrac><mjx-mo class="mjx-s3"><mjx-c class="mjx-c2309 TEX-S3"></mjx-c></mjx-mo></mjx-mrow><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="INNER"><mo data-mjx-texclass="OPEN">⌈</mo><mfrac><mn>91</mn><mn>10</mn></mfrac><mo data-mjx-texclass="CLOSE">⌉</mo></mrow><mo>=</mo><mn>10</mn></math></mjx-assistive-mml></mjx-container></div>
+<p>откуда следует, что некоторый самолёт суммарно летал не меньше <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>11</mn></math></mjx-assistive-mml></mjx-container> дней.</p>
+<p>Рассмотрим этот самолёт. БОО будем считать, что он летал первые <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>11</mn></math></mjx-assistive-mml></mjx-container> дней (и, возможно, ещё какие-то). Предположим, что существует день <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>, в который он не летал. Тогда для каждого из первых <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>11</mn></math></mjx-assistive-mml></mjx-container> дней и для дня <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> существует самолёт, летавший и в этот день, и в день <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Однако в день <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> могло летать не более <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> самолётов. Следовательно, по <a href="../pigeonhole-principle/#t-pigeonhole-principle">принципу Дирихле</a> найдутся <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container> дня из этих одиннадцати (например, первый и второй), для которых один и тот же самолёт летал и в день <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>, и в эти <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container> дня.</p>
+<p>Это означает, что <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></mjx-assistive-mml></mjx-container> самолёта летали и в первый день, и во второй, что противоречит условию.</p></div></details></div>
+<h2 class="sect" id="sources">Источники</h2><ul class="bib"><li>Спивак, А.. <a href="https://old.mccme.ru/circles/oim/materials/spivak-04-1.pdf" rel="noopener">Числа Каталана</a></li><li><a href="https://problems.ru/view_problem_details_new.php?id=30786" rel="noopener">Генкин С. А., Итенберг И. В., Фомин Д. В. Ленинградские математические кружки, гл. 13</a>. problems.ru, задача 30786</li><li><a href="https://problems.ru/view_problem_details_new.php?id=31098" rel="noopener">Иванов С. В. Математический кружок, гл. 5, задача 30а</a>. problems.ru, задача 31098</li><li><a href="https://problems.ru/view_problem_details_new.php?id=31098" rel="noopener">Иванов С. В. Математический кружок, гл. 5, задача 30б</a>. problems.ru, задача 31098</li><li><a href="https://problems.ru/view_problem_details_new.php?id=31098" rel="noopener">Иванов С. В. Математический кружок, гл. 5, задача 30в</a>. problems.ru, задача 31098</li><li><a href="https://problems.ru/view_problem_details_new.php?id=30790" rel="noopener">Генкин С. А., Итенберг И. В., Фомин Д. В. Ленинградские математические кружки, гл. 13</a>. problems.ru, задача 30790</li><li><a href="https://tasks.olimpiada.ru/upload/files/tasks/29/2010/29-tasks-math-day1-final-10-1.pdf" rel="noopener">Олимпиада им. Леонарда Эйлера 2011, заключительный этап, 1 день, задача 2</a>. olimpiada.ru</li><li><a href="https://problems.ru/view_problem_details_new.php?id=116441" rel="noopener">Московская математическая регата 2011/12, 11 класс, задача 11.4.3</a>. problems.ru, задача 116441</li><li><a href="https://olympiads.win.tue.nl/imo/soviet/RusMath.html" rel="noopener">XIII Всесоюзная математическая олимпиада, 1979, 1 день, задача 3 (8–10 классы)</a>. Olympiad archive, TU Eindhoven</li><li><a href="https://problems.ru/view_problem_details_new.php?id=30814" rel="noopener">Генкин С. А., Итенберг И. В., Фомин Д. В. Ленинградские математические кружки, гл. 13 (в оригинале авиалинии и железные дороги)</a>. problems.ru, задача 30814</li><li><a href="https://problems.ru/view_problem_details_new.php?id=21995" rel="noopener">Генкин С. А., Итенберг И. В., Фомин Д. В. Ленинградские математические кружки, гл. 5, задача 28</a>. problems.ru, задача 21995</li><li><a href="https://matol.kz/olympiads/61" rel="noopener">Областная олимпиада Казахстана 1999, 9 класс, задача 7</a>. matol.kz</li></ul></div>
+<nav class="pager"><a class="prev" href="../../chapters/sets-inclusion-exclusion/"><small>← Артқа</small>Множества и их приколы</a><a class="next" href="../../articles/how-to-write-a-solution/"><small>Әрі қарай →</small>Как записать решение?</a></nav>
+</article></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img class="hexlogo" src="../../../img/logo.svg" width="36" height="36" alt=""><b>Easy to Learn</b></div>
+    <div class="foot-cols">
+      <div><b>Кітап</b><a href="../../../kk/chapters/">Мазмұны</a><a href="../../../kk/authors/">Авторлар</a><a href="../../../files/EasyToLearn-ru.pdf" download="">PDF жүктеу</a></div>
+      <div><b>Бірге</b><a href="https://github.com/easy-to-learn-kz/book">Репозиторий</a><a href="https://github.com/easy-to-learn-kz/book/issues">Қателер мен идеялар</a><a href="https://github.com/easy-to-learn-kz/book/blob/main/CONTRIBUTING.md">Қалай көмектесуге болады</a></div>
+    </div>
+    <p class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="license">CC BY-SA 4.0</a> · © 2026 Өтеу Қуаныш және тарау авторлары</p>
+  </div>
+</footer>
+<script src="../../../assets/app.js?v=2612191642" defer=""></script>
+<style>.pl{display:none}</style>
+
+
+</body></html>

@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="kk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Серілер мен өтірікшілер · Easy to Learn</title>
+<meta name="description" content="Серілер мен өтірікшілер: Easy to Learn кітабының тарауы (Комбинаторика, 3-деңгей). Теория, мысалдар және шешімдері бар есептер.">
+<meta name="author" content="Өтеу Қуаныш">
+<meta property="og:title" content="Серілер мен өтірікшілер · Easy to Learn">
+<meta property="og:description" content="Серілер мен өтірікшілер: Easy to Learn кітабының тарауы (Комбинаторика, 3-деңгей). Теория, мысалдар және шешімдері бар есептер.">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:image" content="https://easytolearn.kz/img/og.jpg">
+<meta property="og:image" content="https://easytolearn.kz/img/logo-512.png">
+<meta name="theme-color" content="#363C7C">
+<meta name="build" content="2026-12-19T16:42Z f78c82f">
+<link rel="alternate" hreflang="ru" href="https://easytolearn.kz/chapters/knights-and-knaves/">
+<link rel="alternate" hreflang="kk" href="https://easytolearn.kz/kk/chapters/knights-and-knaves/">
+<link rel="alternate" hreflang="en" href="https://easytolearn.kz/en/chapters/knights-and-knaves/">
+<link rel="alternate" hreflang="x-default" href="https://easytolearn.kz/chapters/knights-and-knaves/">
+<link rel="canonical" href="https://easytolearn.kz/kk/chapters/knights-and-knaves/">
+<link rel="icon" href="../../../img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../img/logo-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/logo-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/manrope-cyrillic-normal-var.woff2" crossorigin="">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/ptserif-cyrillic-normal-400.woff2" crossorigin="">
+<link rel="stylesheet" href="../../../assets/style.css?v=2612191642">
+<script async="" src="https://mc.yandex.ru/metrika/tag.js?id=115142903"></script><script>try{localStorage.removeItem('etol-theme')}catch(e){}</script>
+
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115142903","ym");ym(115142903,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115142903" style="position:absolute;left:-9999px;" alt=""></div></noscript>
+<style id="mjx-static">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-math {
+  display: inline-block;
+  text-align: left;
+  line-height: 0;
+  text-indent: 0;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 100%;
+  font-size-adjust: none;
+  letter-spacing: normal;
+  border-collapse: collapse;
+  word-wrap: normal;
+  word-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  padding: 1px 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="CHTML"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="CHTML"][display="true"] mjx-math {
+  padding: 0;
+}
+
+mjx-container[jax="CHTML"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="CHTML"][justify="right"] {
+  text-align: right;
+}
+
+mjx-mn {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c {
+  display: inline-block;
+}
+
+mjx-utext {
+  display: inline-block;
+  padding: .75em 0 .2em 0;
+}
+
+mjx-mo {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-stretchy-h {
+  display: inline-table;
+  width: 100%;
+}
+
+mjx-stretchy-h > * {
+  display: table-cell;
+  width: 0;
+}
+
+mjx-stretchy-h > * > mjx-c {
+  display: inline-block;
+  transform: scalex(1.0000001);
+}
+
+mjx-stretchy-h > * > mjx-c::before {
+  display: inline-block;
+  width: initial;
+}
+
+mjx-stretchy-h > mjx-ext {
+  /* IE */ overflow: hidden;
+  /* others */ overflow: clip visible;
+  width: 100%;
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c::before {
+  transform: scalex(500);
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c {
+  width: 0;
+}
+
+mjx-stretchy-h > mjx-beg > mjx-c {
+  margin-right: -.1em;
+}
+
+mjx-stretchy-h > mjx-end > mjx-c {
+  margin-left: -.1em;
+}
+
+mjx-stretchy-v {
+  display: inline-block;
+}
+
+mjx-stretchy-v > * {
+  display: block;
+}
+
+mjx-stretchy-v > mjx-beg {
+  height: 0;
+}
+
+mjx-stretchy-v > mjx-end > mjx-c {
+  display: block;
+}
+
+mjx-stretchy-v > * > mjx-c {
+  transform: scaley(1.0000001);
+  transform-origin: left center;
+  overflow: hidden;
+}
+
+mjx-stretchy-v > mjx-ext {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0px solid transparent;
+  /* IE */ overflow: hidden;
+  /* others */ overflow: visible clip;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c::before {
+  width: initial;
+  box-sizing: border-box;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c {
+  transform: scaleY(500) translateY(.075em);
+  overflow: visible;
+}
+
+mjx-mark {
+  display: inline-block;
+  height: 0px;
+}
+
+mjx-mi {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ { font-display: swap;
+  font-family: MJXZERO;
+  src: url("../../../assets/mathjax/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ { font-display: swap;
+  font-family: MJXTEX;
+  src: url("../../../assets/mathjax/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ { font-display: swap;
+  font-family: MJXTEX-B;
+  src: url("../../../assets/mathjax/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ { font-display: swap;
+  font-family: MJXTEX-I;
+  src: url("../../../assets/mathjax/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ { font-display: swap;
+  font-family: MJXTEX-MI;
+  src: url("../../../assets/mathjax/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ { font-display: swap;
+  font-family: MJXTEX-BI;
+  src: url("../../../assets/mathjax/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ { font-display: swap;
+  font-family: MJXTEX-S1;
+  src: url("../../../assets/mathjax/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ { font-display: swap;
+  font-family: MJXTEX-S2;
+  src: url("../../../assets/mathjax/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ { font-display: swap;
+  font-family: MJXTEX-S3;
+  src: url("../../../assets/mathjax/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ { font-display: swap;
+  font-family: MJXTEX-S4;
+  src: url("../../../assets/mathjax/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ { font-display: swap;
+  font-family: MJXTEX-A;
+  src: url("../../../assets/mathjax/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ { font-display: swap;
+  font-family: MJXTEX-C;
+  src: url("../../../assets/mathjax/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ { font-display: swap;
+  font-family: MJXTEX-CB;
+  src: url("../../../assets/mathjax/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ { font-display: swap;
+  font-family: MJXTEX-FR;
+  src: url("../../../assets/mathjax/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ { font-display: swap;
+  font-family: MJXTEX-FRB;
+  src: url("../../../assets/mathjax/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ { font-display: swap;
+  font-family: MJXTEX-SS;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ { font-display: swap;
+  font-family: MJXTEX-SSB;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ { font-display: swap;
+  font-family: MJXTEX-SSI;
+  src: url("../../../assets/mathjax/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ { font-display: swap;
+  font-family: MJXTEX-SC;
+  src: url("../../../assets/mathjax/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ { font-display: swap;
+  font-family: MJXTEX-T;
+  src: url("../../../assets/mathjax/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ { font-display: swap;
+  font-family: MJXTEX-V;
+  src: url("../../../assets/mathjax/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ { font-display: swap;
+  font-family: MJXTEX-VB;
+  src: url("../../../assets/mathjax/MathJax_Vector-Bold.woff") format("woff");
+}
+
+mjx-c.mjx-c32::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "2";
+}
+
+mjx-c.mjx-c2212::before {
+  padding: 0.583em 0.778em 0.082em 0;
+  content: "\2212";
+}
+
+mjx-c.mjx-c3D::before {
+  padding: 0.583em 0.778em 0.082em 0;
+  content: "=";
+}
+
+mjx-c.mjx-c30::before {
+  padding: 0.666em 0.5em 0.022em 0;
+  content: "0";
+}
+
+mjx-c.mjx-c1D458.TEX-I::before {
+  padding: 0.694em 0.521em 0.011em 0;
+  content: "k";
+}
+
+mjx-c.mjx-c3C::before {
+  padding: 0.54em 0.778em 0.04em 0;
+  content: "<";
+}
+
+mjx-c.mjx-c31::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "1";
+}
+</style></head>
+<body class="chpage">
+<div class="pl" aria-hidden="true"></div>
+<a class="skip" href="#main">Мазмұнға өту</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="../../../kk/./"><img class="hexlogo" src="../../../img/logo.svg" width="36" height="36" alt=""><span>Easy&nbsp;to&nbsp;Learn</span></a>
+    <nav class="langs" aria-label="Тіл"><a href="../../../chapters/knights-and-knaves/" hreflang="ru" lang="ru" title="Русский">ru</a><a href="../../../kk/chapters/knights-and-knaves/" hreflang="kk" lang="kk" title="Қазақша" aria-current="true">kk</a><a href="../../../en/chapters/knights-and-knaves/" hreflang="en" lang="en" title="English">en</a></nav>
+    <button class="burger" aria-expanded="false" aria-controls="nav" data-open="Мәзір" data-close="Жабу"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-t">Мәзір</span></button>
+    <nav class="nav" id="nav"><a href="../../../kk/">Басты бет</a><a href="../../../kk/chapters/" class="active">Оқу</a><a href="../../../kk/authors/">Авторлар</a><a class="nav-dl" href="../../../files/EasyToLearn-ru.pdf" download="">Жүктеу</a><a class="nav-gh" href="https://github.com/easy-to-learn-kz/book" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><span>GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="chapter-wrap wrap">
+<aside class="toc"><div class="toc-in"><b>Тарауда</b><a href="#problems-1">Есептер</a><a class="toc-pdf" href="../../../files/chapters/kk/knights-and-knaves.pdf">Тарау PDF-і</a></div></aside>
+<article class="chapter" data-ch="knights-and-knaves">
+<nav class="crumbs"><a href="../../">Басты бет</a> / <a href="../">Мазмұны</a> / Комбинаторика</nav>
+<header class="ch-head">
+  <div class="ch-tags"><span class="ch-no">10-тарау</span><span class="lvl lvl-3" title="Күрделілік деңгейі: 10-нан 3">3-деңгей</span><span class="sec-tag sec-combinatorics">Комбинаторика</span></div>
+  <h1>Серілер мен өтірікшілер</h1>
+  <p class="byline">Авторы: Базарбай Мирас <span class="upd">· жаңартылды: 15.12.2026</span></p>
+  <div class="ch-actions">
+    <a class="btn btn-err sm" href="https://github.com/easy-to-learn-kz/book/issues/new?title=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%B5%20%22%D0%A1%D0%B5%D1%80%D1%96%D0%BB%D0%B5%D1%80%20%D0%BC%D0%B5%D0%BD%20%D3%A9%D1%82%D1%96%D1%80%D1%96%D0%BA%D1%88%D1%96%D0%BB%D0%B5%D1%80%22%20%28kk%29&amp;body=%D0%93%D0%BB%D0%B0%D0%B2%D0%B0%3A%20%D0%A1%D0%B5%D1%80%D1%96%D0%BB%D0%B5%D1%80%20%D0%BC%D0%B5%D0%BD%20%D3%A9%D1%82%D1%96%D1%80%D1%96%D0%BA%D1%88%D1%96%D0%BB%D0%B5%D1%80%0A%D0%9D%D0%BE%D0%BC%D0%B5%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%3A%0A" rel="noopener"><span class="err-ico" aria-hidden="true">!</span>Қате туралы хабарлау</a>
+    <a class="btn btn-ghost sm" href="../../../files/chapters/kk/knights-and-knaves.pdf" download=""><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 011 1v9.6l3.3-3.3a1 1 0 111.4 1.4l-5 5a1 1 0 01-1.4 0l-5-5a1 1 0 111.4-1.4L11 13.6V4a1 1 0 011-1zM5 19h14a1 1 0 110 2H5a1 1 0 110-2z"></path></svg>Тарау PDF-і <small>0,4 МБ</small></a>
+    <a class="btn btn-ghost sm" href="https://github.com/easy-to-learn-kz/book/blob/main/combinatorics/knights-and-knaves/kk/main.tex">Бастапқы мәтін</a>
+  </div>
+</header>
+<div class="prose tex"><p><em>Серілер мен өтірікшілер — өте қызықты тақырып.</em></p>
+<p><em>Біз құпиялы аралға сапар шегеміз,</em></p>
+<p><em>онда бейтаныс адамдармен кездесеміз.</em></p>
+<p><em>Біз олардың қайсысы сері, қайсысы өтірікші</em></p>
+<p><em>екенің логика арқылы табамыз.</em></p>
+<p><em>Кеттік, осы қызықты тақырыпты бірге зерттейік!</em></p>
+<div class="center"><p><img class="pic" src="f01-e760ca.webp" alt="" loading="lazy" decoding="async" width="1100" height="619" style="width:75%;max-width:min(100%,1100px)"></p></div>
+<p>Алдымен біз кездесетін кейіпкерлермен танысып алайық:</p>
+<ul><li><strong>Сері</strong> – әрқашан шындықты айтатын адам. Ол ешқашан өтірік айтпайды.</li><li><strong>Өтірікші</strong> – шыншылдың толық қарама-қарсысы: ол әрқашан өтірік айтып, ешқашан шындық айтпайды.</li><li><strong>Айлакер</strong> – ең құпия кейіпкер. Ол көңіл күйіне байланысты кейде шындықты, кейде өтірікті айта алады. (Айлакер көбіне күрделірек есептерде кездеседі. Негізінен біз шыншылдар мен өтірікшілермен ғана жұмыс істейміз).</li></ul>
+<p>Көп жағдайда кейіпкерлер тек <em>«иә»</em> немесе <em>«жоқ»</em> деп жауап береді.</p>
+<p><strong>Идея: (Вероятно я сюда запихну рамку уж больно мне хочется это сделать)</strong></p>
+<p>Қайшылық туғызатын нұсқаларды алып тастау арқылы барлық мүмкін жағдайларды қарастыру. Яғни, бір тұжырым екіншісін жоққа шығарып, екеуі бір уақытта шын бола алмайтын жағдайларды болдырмау.</p>
+<div class="box note"><div class="box-t">Ескерту</div><div class="box-c"><p>Мұндай есептерде кейіпкерлер бәрін білетін болып есептеледі. Өтірікшілер мен айлакерлер өтірік айтса да, олардың жауаптары мағынасыз болмайды.</p></div></div>
+<div class="example-h">1-мысал</div>
+<p>Саяхатшы тек серілер мен өтірікшілер тұратын аралға келді. Ол тұрғынның бірінен: «Сен кімсің?» — деп сұрады. Тұрғын не деп жауап береді?</p>
+<p>Барлық жағдайларды қарастырайық:</p>
+<p><strong>1-жағдай:</strong> Тұрғын сері болып шықты.</p>
+<p>Ол сері болғандықтан, «Мен серімін» — деп жауап береді.</p>
+<p><strong>Тұрғынның жауабы:</strong> Сері.</p>
+<p><strong>2-жағдай:</strong> Тұрғын өтірікші болып шықты.</p>
+<p>Ол өтірікші болғандықтан, өзінің кім екендігі туралы бізді алдайды, сондықтан ол "Мен серімін" — деп жауап береді.</p>
+<p><strong>Тұрғынның жауабы:</strong> Сері.</p>
+<p>Қандай керемет! Екі жағдайда да жауап бірдей болды, демек біз есептің шешімін таптық.</p>
+<div class="example-h">2-мысал</div>
+<p>Саяхатшы прокуратураның жанынан өтіп бара жатып, ішінде 222 адам жиналғанын көрді. Ол арал басшысы аралдағы өтірікшілердің нақты санын анықтағысы келетінін естіп қалды. Сол кезде бөлмедегі барлық адамдар айтты:</p>
+<p><em>Бұл бөлмеде өтірікшілер өте көп. Мен қазір шықсам,</em></p>
+<p><em>қалған адамдар арасында тек қана бір сері қалады.</em></p>
+<p>Адамдар арасында кемінде бір сері бар. Онда бұл 222 адам ішінде қанша өтірікші бар?</p>
+<p>Адамдар арасында сері бар болса, сол серінің көзқарасынан қарайық: бөлмеде одан басқа тек бір ғана сері бар. Яғни <strong>прокуратурадағы барлық серілер саны:</strong> 2</p>
+<p>Онда өтірікшілердің санын табу оңай:</p>
+<div class="mathblock"><mjx-container class="MathJax" jax="CHTML" display="true" style="font-size: 113%; position: relative;"><mjx-math display="true" class="MJX-TEX" aria-hidden="true" style="margin-left: 0px; margin-right: 0px;"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mn>222</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>220</mn></math></mjx-assistive-mml></mjx-container></div>
+<div class="example-h">3-мысал</div>
+<p>Кейін жолаушы үш арал тұрғынын кездестірді: Мирас, Даниял және Санжар. Содан кейін мынадай жағдай болды:</p>
+<p><em>”Біз үшеуіміз – өтірікшілер”</em> деді Мирас.</p>
+<p><em>”Арамызда тек бір ғана сері”</em> деп айтты Даниял.</p>
+<p>Олардың әрқайсысы кім екенін табыңыз.</p>
+<p>Егер Мирас сері болса, онда оның айтқан сөзі де шындық болатын еді. Алайда, ол үшеуі де өтірікші деп айтқан, қарама-қайшылық. Яғни Мирас - өтірікші, ал Даниял мен Санжар арасында кемінде бір сері бар.</p>
+<p>Енді Даниялдың сөзінде тоқталайық. Егер ол өтірікші болса, онда Санжар сері болуы тиіс. Яғни олардың арасында шынымен тек бір ғана сері, бірақ бұл Даниялдың сөзі шындық екеніне әкеледі, ал ол біз ойлағанымыздай - өтірікші.</p>
+<p>Яғни, Мирас - өтірікші, Даниял - сері, онда олар арасында тек қана бір сері болғандықтан(Даниялдың сөзі), Санжар - өтікірші.</p>
+<h2 class="block-h" id="problems-1">Есептер</h2>
+<p><strong>№1.</strong> Турист серілер, өтірікшілер және айлакерлер тұратын аралға келді. Ол көшеде жүріп, бір тұрғынды кездестірді. Тұрғын «Сен кімсің?» деген сұраққа:</p>
+<p><em>Мен өтірікшімін</em></p>
+<p>- деп жауап берді. Тұрғын шын мәнінде кім?</p>
+<p><strong>№2.</strong> Демограф тек серілер мен өтірікшілер өмір сүретін аралға ұшып келді. Ол аралдың 2022 тұрғынынан олардың кім екенін сұрады. Қай жауап көбірек болды: «Серімін» бе, әлде «Өтірікшімін» бе?</p>
+<p><strong>№3. (Эйлер Дист. кезең 2021 1.1)</strong> Дөңгелек үстелде 99 адам отыр. Олардың әрқайсысы не әрдайым шындықты айтатын сері, не әрдайым өтірік айтатын өтірікші. Әрқайсысы былай деді:</p>
+<p><em>Менің екі көршімнің кем дегенде бірі – өтірікші.</em></p>
+<p>Олардың арасында 60 сері болуы мүмкін бе?</p>
+<p><strong>№4. (ҚЖО 2008 8.3)</strong> Аралда 1234 адам өмір сүреді. Әрқайсысы не сері (әрқашан шындықты айтады), не өтірікші (әрқашан өтірік айтады). Бір күні барлық тұрғындар жұптарға бөлініп, әрқайсысы өз серіктесі туралы былай деді:</p>
+<p><em>”Ол – сері!”</em> немесе <em>”Ол - өтірікші!”</em></p>
+<p>Осы айтылған сөздердің саны бір-біріне тең болуы мүмкін бе?</p>
+<p><strong>№5. (Эйлер Айм. кезең 2018 P3)</strong> Дөңгелек үстелде 100 адам отыр. Олардың әрқайсысы не сері, не өтірікші. Натурал <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3C"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><mo>&lt;</mo><mn>100</mn></math></mjx-assistive-mml></mjx-container> саны берілген, одан кейін барлық адамдар былай деді:</p>
+<p><em>Меннен кейін сағат тілі бойынша отырған <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container> адам - өтірішілер</em>.</p>
+<p><mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math></mjx-assistive-mml></mjx-container> санының қандай мәндері болуы мүмкін?</p>
+<p><strong>№6. (Эйлер Қор. кезең 2016 P1)</strong> Бір ауылда әрқашан да шындықты айтатын серілер мен әрқашан өтірік айтатын өтірікшілер тұрады. Саяхатшы ауылдың әр тұрғынына екі сұрақтан қойды:</p>
+<ol><li><em>”Ауылда қанша сері бар?”</em></li><li><em>”Серілер саны мен өтірікшілер санының айырмасы қанша?”</em></li></ol>
+<p>Ауылда кемінде бір серінің бар екенін саяхатшы біледі. Ол тұрғындардан алған жауаптар бойынша кімнің сері, ал кімнің өтірікші екенін дәл анықтай алады ма?</p>
+<p><strong>№7. (Эйлер Дист. кезең 2016 2.2)</strong> Бөлмеге үш адам жиналды. Олардың әрқайсысы әрқашан да шындықты айтатын сері; немесе әрқашан өтірік айтатын өтірікші; немесе кейде шындықты айтатын, ал кейде өтірік айтатын айлакер.</p>
+<p>Жиналғандардың біреуі: <em>”Біздің арамызда өтірікші бар”</em>;</p>
+<p>Екіншісі: <em>”Арамыздағы кез келген екі адамның ішінде өтірікші бар”</em>;</p>
+<p>Ал үшіншісі: <em>”Біз барлығымыз өтірікшіміз.”</em> деді.</p>
+<p>Жиналғандардың ішінде айлакер бар екенін дәлелдеңіздер.</p>
+<p><strong>№8. (Эйлер Дист. кезең 2019 1.2)</strong>  Дөңгелек үстел бойында 100 адам отыр. Олардың әрқайсысы немесе сері, немесе өтірікші, немесе қылжақ. Сері үнемі шындықты, өтірікші үнемі өтірік айтады. Егер қылжақтың сол жағында өтірікші отырса, ол шындықты айтады; егер сол сері отырса, өтірік айтады; егер қылжақ отырса, өтірікті де шындықты да айтуы мүмкін. 100 адамның әрқайсысы</p>
+<p><em>Менің оң жағымда өтірікші отыр</em> деді.</p>
+<p>Үстел бойында қанша өтірікші отыр? Барлық мүмкін жауапты көрсетіңіз, және басқа жауап жоқ екенін дәлелдеңіз.</p></div>
+<nav class="pager"><a class="prev" href="../../articles/why-do-we-prove/"><small>← Артқа</small>Зачем мы доказываем?</a><a class="next" href="../../articles/methods-of-proof/"><small>Әрі қарай →</small>Методы доказательства</a></nav>
+</article></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img class="hexlogo" src="../../../img/logo.svg" width="36" height="36" alt=""><b>Easy to Learn</b></div>
+    <div class="foot-cols">
+      <div><b>Кітап</b><a href="../../../kk/chapters/">Мазмұны</a><a href="../../../kk/authors/">Авторлар</a><a href="../../../files/EasyToLearn-ru.pdf" download="">PDF жүктеу</a></div>
+      <div><b>Бірге</b><a href="https://github.com/easy-to-learn-kz/book">Репозиторий</a><a href="https://github.com/easy-to-learn-kz/book/issues">Қателер мен идеялар</a><a href="https://github.com/easy-to-learn-kz/book/blob/main/CONTRIBUTING.md">Қалай көмектесуге болады</a></div>
+    </div>
+    <p class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="license">CC BY-SA 4.0</a> · © 2026 Өтеу Қуаныш және тарау авторлары</p>
+  </div>
+</footer>
+<script src="../../../assets/app.js?v=2612191642" defer=""></script>
+<style>.pl{display:none}</style>
+
+
+</body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="85.04pt" height="63.92pt" viewBox="0 0 85.04 63.92">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0.316406 L 70 0.316406 L 70 63.523438 L 0 63.523438 Z M 0 0.316406 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 14 0.316406 L 50 0.316406 L 50 63.523438 L 14 63.523438 Z M 14 0.316406 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 35 0.316406 L 84.089844 0.316406 L 84.089844 63.523438 L 35 63.523438 Z M 35 0.316406 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 636.479892 319.585554 C 636.479892 494.625425 494.543928 636.561389 319.504057 636.561389 C 144.424683 636.561389 2.488719 494.625425 2.488719 319.585554 C 2.488719 144.506179 144.424683 2.570215 319.504057 2.570215 C 494.543928 2.570215 636.479892 144.506179 636.479892 319.585554 Z M 636.479892 319.585554 " transform="matrix(0.0988837, 0, 0, -0.0988837, -0.000000000000000222, 63.523684)"/>
+</g>
+<g clip-path="url(#clip-1)">
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 425.136333 618.626814 C 301.964517 575.093991 213.753271 457.650178 213.753271 319.585554 C 213.753271 181.52093 301.964517 64.077117 425.136333 20.544294 " transform="matrix(0.0988837, 0, 0, -0.0988837, -0.000000000000000222, 63.523684)"/>
+</g>
+<g clip-path="url(#clip-2)">
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-dasharray="39.0886 39.0886" stroke-miterlimit="10" d="M 425.136333 20.544294 C 458.200736 8.851267 493.753858 2.491209 530.808112 2.491209 C 705.92699 2.491209 847.902458 144.466676 847.902458 319.585554 C 847.902458 494.704432 705.92699 636.640396 530.808112 636.640396 C 493.753858 636.640396 458.200736 630.280337 425.136333 618.626814 " transform="matrix(0.0988837, 0, 0, -0.0988837, -0.000000000000000222, 63.523684)"/>
+</g>
+<path fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 530.808112 319.585554 L 530.808112 319.585554 " transform="matrix(0.0988837, 0, 0, -0.0988837, -0.000000000000000222, 63.523684)"/>
+</svg>

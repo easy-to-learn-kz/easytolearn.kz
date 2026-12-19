@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зачем мы доказываем? · Easy to Learn</title>
+<meta name="description" content="Любая задача, которая встретится тебе в математике, просит что-то доказать. Некоторые задачи прямо так и говорят: &quot;Докажите, что...&quot;. В других нет ни…">
+<meta name="author" content="Өтеу Қуаныш">
+<meta property="og:title" content="Зачем мы доказываем? · Easy to Learn">
+<meta property="og:description" content="Любая задача, которая встретится тебе в математике, просит что-то доказать. Некоторые задачи прямо так и говорят: &quot;Докажите, что...&quot;. В других нет ни…">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://easytolearn.kz/img/og.jpg">
+<meta property="og:image" content="https://easytolearn.kz/img/logo-512.png">
+<meta name="theme-color" content="#363C7C">
+<meta name="build" content="2026-12-19T16:42Z f78c82f">
+<link rel="alternate" hreflang="ru" href="https://easytolearn.kz/articles/why-do-we-prove/">
+<link rel="alternate" hreflang="en" href="https://easytolearn.kz/en/articles/why-do-we-prove/">
+<link rel="alternate" hreflang="x-default" href="https://easytolearn.kz/articles/why-do-we-prove/">
+<link rel="canonical" href="https://easytolearn.kz/articles/why-do-we-prove/">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../img/logo-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../img/logo-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/manrope-cyrillic-normal-var.woff2" crossorigin="">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ptserif-cyrillic-normal-400.woff2" crossorigin="">
+<link rel="stylesheet" href="../../assets/style.css?v=2612191642">
+<script async="" src="https://mc.yandex.ru/metrika/tag.js?id=115142903"></script><script>try{localStorage.removeItem('etol-theme')}catch(e){}</script>
+
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115142903","ym");ym(115142903,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115142903" style="position:absolute;left:-9999px;" alt=""></div></noscript>
+<style id="mjx-static">
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+mjx-container [space="1"] {
+  margin-left: .111em;
+}
+
+mjx-container [space="2"] {
+  margin-left: .167em;
+}
+
+mjx-container [space="3"] {
+  margin-left: .222em;
+}
+
+mjx-container [space="4"] {
+  margin-left: .278em;
+}
+
+mjx-container [space="5"] {
+  margin-left: .333em;
+}
+
+mjx-container [rspace="1"] {
+  margin-right: .111em;
+}
+
+mjx-container [rspace="2"] {
+  margin-right: .167em;
+}
+
+mjx-container [rspace="3"] {
+  margin-right: .222em;
+}
+
+mjx-container [rspace="4"] {
+  margin-right: .278em;
+}
+
+mjx-container [rspace="5"] {
+  margin-right: .333em;
+}
+
+mjx-container [size="s"] {
+  font-size: 70.7%;
+}
+
+mjx-container [size="ss"] {
+  font-size: 50%;
+}
+
+mjx-container [size="Tn"] {
+  font-size: 60%;
+}
+
+mjx-container [size="sm"] {
+  font-size: 85%;
+}
+
+mjx-container [size="lg"] {
+  font-size: 120%;
+}
+
+mjx-container [size="Lg"] {
+  font-size: 144%;
+}
+
+mjx-container [size="LG"] {
+  font-size: 173%;
+}
+
+mjx-container [size="hg"] {
+  font-size: 207%;
+}
+
+mjx-container [size="HG"] {
+  font-size: 249%;
+}
+
+mjx-container [width="full"] {
+  width: 100%;
+}
+
+mjx-box {
+  display: inline-block;
+}
+
+mjx-block {
+  display: block;
+}
+
+mjx-itable {
+  display: inline-table;
+}
+
+mjx-row {
+  display: table-row;
+}
+
+mjx-row > * {
+  display: table-cell;
+}
+
+mjx-mtext {
+  display: inline-block;
+}
+
+mjx-mstyle {
+  display: inline-block;
+}
+
+mjx-merror {
+  display: inline-block;
+  color: red;
+  background-color: yellow;
+}
+
+mjx-mphantom {
+  visibility: hidden;
+}
+
+_::-webkit-full-page-media, _:future, :root mjx-container {
+  will-change: opacity;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-math {
+  display: inline-block;
+  text-align: left;
+  line-height: 0;
+  text-indent: 0;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 100%;
+  font-size-adjust: none;
+  letter-spacing: normal;
+  border-collapse: collapse;
+  word-wrap: normal;
+  word-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  padding: 1px 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="CHTML"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="CHTML"][display="true"] mjx-math {
+  padding: 0;
+}
+
+mjx-container[jax="CHTML"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="CHTML"][justify="right"] {
+  text-align: right;
+}
+
+mjx-mi {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-c {
+  display: inline-block;
+}
+
+mjx-utext {
+  display: inline-block;
+  padding: .75em 0 .2em 0;
+}
+
+mjx-msub {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mn {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-mo {
+  display: inline-block;
+  text-align: left;
+}
+
+mjx-stretchy-h {
+  display: inline-table;
+  width: 100%;
+}
+
+mjx-stretchy-h > * {
+  display: table-cell;
+  width: 0;
+}
+
+mjx-stretchy-h > * > mjx-c {
+  display: inline-block;
+  transform: scalex(1.0000001);
+}
+
+mjx-stretchy-h > * > mjx-c::before {
+  display: inline-block;
+  width: initial;
+}
+
+mjx-stretchy-h > mjx-ext {
+  /* IE */ overflow: hidden;
+  /* others */ overflow: clip visible;
+  width: 100%;
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c::before {
+  transform: scalex(500);
+}
+
+mjx-stretchy-h > mjx-ext > mjx-c {
+  width: 0;
+}
+
+mjx-stretchy-h > mjx-beg > mjx-c {
+  margin-right: -.1em;
+}
+
+mjx-stretchy-h > mjx-end > mjx-c {
+  margin-left: -.1em;
+}
+
+mjx-stretchy-v {
+  display: inline-block;
+}
+
+mjx-stretchy-v > * {
+  display: block;
+}
+
+mjx-stretchy-v > mjx-beg {
+  height: 0;
+}
+
+mjx-stretchy-v > mjx-end > mjx-c {
+  display: block;
+}
+
+mjx-stretchy-v > * > mjx-c {
+  transform: scaley(1.0000001);
+  transform-origin: left center;
+  overflow: hidden;
+}
+
+mjx-stretchy-v > mjx-ext {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0px solid transparent;
+  /* IE */ overflow: hidden;
+  /* others */ overflow: visible clip;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c::before {
+  width: initial;
+  box-sizing: border-box;
+}
+
+mjx-stretchy-v > mjx-ext > mjx-c {
+  transform: scaleY(500) translateY(.075em);
+  overflow: visible;
+}
+
+mjx-mark {
+  display: inline-block;
+  height: 0px;
+}
+
+mjx-c::before {
+  display: block;
+  width: 0;
+}
+
+.MJX-TEX {
+  font-family: MJXZERO, MJXTEX;
+}
+
+.TEX-B {
+  font-family: MJXZERO, MJXTEX-B;
+}
+
+.TEX-I {
+  font-family: MJXZERO, MJXTEX-I;
+}
+
+.TEX-MI {
+  font-family: MJXZERO, MJXTEX-MI;
+}
+
+.TEX-BI {
+  font-family: MJXZERO, MJXTEX-BI;
+}
+
+.TEX-S1 {
+  font-family: MJXZERO, MJXTEX-S1;
+}
+
+.TEX-S2 {
+  font-family: MJXZERO, MJXTEX-S2;
+}
+
+.TEX-S3 {
+  font-family: MJXZERO, MJXTEX-S3;
+}
+
+.TEX-S4 {
+  font-family: MJXZERO, MJXTEX-S4;
+}
+
+.TEX-A {
+  font-family: MJXZERO, MJXTEX-A;
+}
+
+.TEX-C {
+  font-family: MJXZERO, MJXTEX-C;
+}
+
+.TEX-CB {
+  font-family: MJXZERO, MJXTEX-CB;
+}
+
+.TEX-FR {
+  font-family: MJXZERO, MJXTEX-FR;
+}
+
+.TEX-FRB {
+  font-family: MJXZERO, MJXTEX-FRB;
+}
+
+.TEX-SS {
+  font-family: MJXZERO, MJXTEX-SS;
+}
+
+.TEX-SSB {
+  font-family: MJXZERO, MJXTEX-SSB;
+}
+
+.TEX-SSI {
+  font-family: MJXZERO, MJXTEX-SSI;
+}
+
+.TEX-SC {
+  font-family: MJXZERO, MJXTEX-SC;
+}
+
+.TEX-T {
+  font-family: MJXZERO, MJXTEX-T;
+}
+
+.TEX-V {
+  font-family: MJXZERO, MJXTEX-V;
+}
+
+.TEX-VB {
+  font-family: MJXZERO, MJXTEX-VB;
+}
+
+mjx-stretchy-v mjx-c, mjx-stretchy-h mjx-c {
+  font-family: MJXZERO, MJXTEX-S1, MJXTEX-S4, MJXTEX, MJXTEX-A ! important;
+}
+
+@font-face /* 0 */ { font-display: swap;
+  font-family: MJXZERO;
+  src: url("../../assets/mathjax/MathJax_Zero.woff") format("woff");
+}
+
+@font-face /* 1 */ { font-display: swap;
+  font-family: MJXTEX;
+  src: url("../../assets/mathjax/MathJax_Main-Regular.woff") format("woff");
+}
+
+@font-face /* 2 */ { font-display: swap;
+  font-family: MJXTEX-B;
+  src: url("../../assets/mathjax/MathJax_Main-Bold.woff") format("woff");
+}
+
+@font-face /* 3 */ { font-display: swap;
+  font-family: MJXTEX-I;
+  src: url("../../assets/mathjax/MathJax_Math-Italic.woff") format("woff");
+}
+
+@font-face /* 4 */ { font-display: swap;
+  font-family: MJXTEX-MI;
+  src: url("../../assets/mathjax/MathJax_Main-Italic.woff") format("woff");
+}
+
+@font-face /* 5 */ { font-display: swap;
+  font-family: MJXTEX-BI;
+  src: url("../../assets/mathjax/MathJax_Math-BoldItalic.woff") format("woff");
+}
+
+@font-face /* 6 */ { font-display: swap;
+  font-family: MJXTEX-S1;
+  src: url("../../assets/mathjax/MathJax_Size1-Regular.woff") format("woff");
+}
+
+@font-face /* 7 */ { font-display: swap;
+  font-family: MJXTEX-S2;
+  src: url("../../assets/mathjax/MathJax_Size2-Regular.woff") format("woff");
+}
+
+@font-face /* 8 */ { font-display: swap;
+  font-family: MJXTEX-S3;
+  src: url("../../assets/mathjax/MathJax_Size3-Regular.woff") format("woff");
+}
+
+@font-face /* 9 */ { font-display: swap;
+  font-family: MJXTEX-S4;
+  src: url("../../assets/mathjax/MathJax_Size4-Regular.woff") format("woff");
+}
+
+@font-face /* 10 */ { font-display: swap;
+  font-family: MJXTEX-A;
+  src: url("../../assets/mathjax/MathJax_AMS-Regular.woff") format("woff");
+}
+
+@font-face /* 11 */ { font-display: swap;
+  font-family: MJXTEX-C;
+  src: url("../../assets/mathjax/MathJax_Calligraphic-Regular.woff") format("woff");
+}
+
+@font-face /* 12 */ { font-display: swap;
+  font-family: MJXTEX-CB;
+  src: url("../../assets/mathjax/MathJax_Calligraphic-Bold.woff") format("woff");
+}
+
+@font-face /* 13 */ { font-display: swap;
+  font-family: MJXTEX-FR;
+  src: url("../../assets/mathjax/MathJax_Fraktur-Regular.woff") format("woff");
+}
+
+@font-face /* 14 */ { font-display: swap;
+  font-family: MJXTEX-FRB;
+  src: url("../../assets/mathjax/MathJax_Fraktur-Bold.woff") format("woff");
+}
+
+@font-face /* 15 */ { font-display: swap;
+  font-family: MJXTEX-SS;
+  src: url("../../assets/mathjax/MathJax_SansSerif-Regular.woff") format("woff");
+}
+
+@font-face /* 16 */ { font-display: swap;
+  font-family: MJXTEX-SSB;
+  src: url("../../assets/mathjax/MathJax_SansSerif-Bold.woff") format("woff");
+}
+
+@font-face /* 17 */ { font-display: swap;
+  font-family: MJXTEX-SSI;
+  src: url("../../assets/mathjax/MathJax_SansSerif-Italic.woff") format("woff");
+}
+
+@font-face /* 18 */ { font-display: swap;
+  font-family: MJXTEX-SC;
+  src: url("../../assets/mathjax/MathJax_Script-Regular.woff") format("woff");
+}
+
+@font-face /* 19 */ { font-display: swap;
+  font-family: MJXTEX-T;
+  src: url("../../assets/mathjax/MathJax_Typewriter-Regular.woff") format("woff");
+}
+
+@font-face /* 20 */ { font-display: swap;
+  font-family: MJXTEX-V;
+  src: url("../../assets/mathjax/MathJax_Vector-Regular.woff") format("woff");
+}
+
+@font-face /* 21 */ { font-display: swap;
+  font-family: MJXTEX-VB;
+  src: url("../../assets/mathjax/MathJax_Vector-Bold.woff") format("woff");
+}
+
+mjx-c.mjx-c1D465.TEX-I::before {
+  padding: 0.442em 0.572em 0.011em 0;
+  content: "x";
+}
+
+mjx-c.mjx-c1D434.TEX-I::before {
+  padding: 0.716em 0.75em 0 0;
+  content: "A";
+}
+
+mjx-c.mjx-c1D435.TEX-I::before {
+  padding: 0.683em 0.759em 0 0;
+  content: "B";
+}
+
+mjx-c.mjx-c1D436.TEX-I::before {
+  padding: 0.705em 0.76em 0.022em 0;
+  content: "C";
+}
+
+mjx-c.mjx-c31::before {
+  padding: 0.666em 0.5em 0 0;
+  content: "1";
+}
+
+mjx-c.mjx-c3D::before {
+  padding: 0.583em 0.778em 0.082em 0;
+  content: "=";
+}
+
+mjx-c.mjx-c2220::before {
+  padding: 0.694em 0.722em 0 0;
+  content: "\2220";
+}
+</style></head>
+<body class="chpage">
+<div class="pl" aria-hidden="true"></div>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="../.././"><img class="hexlogo" src="../../img/logo.svg" width="36" height="36" alt=""><span>Easy&nbsp;to&nbsp;Learn</span></a>
+    <nav class="langs" aria-label="Язык"><a href="../../articles/why-do-we-prove/" hreflang="ru" lang="ru" title="Русский" aria-current="true">ru</a><a href="../../kk/articles/why-do-we-prove/" hreflang="kk" lang="kk" title="Қазақша">kk</a><a href="../../en/articles/why-do-we-prove/" hreflang="en" lang="en" title="English">en</a></nav>
+    <button class="burger" aria-expanded="false" aria-controls="nav" data-open="Меню" data-close="Закрыть"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-t">Меню</span></button>
+    <nav class="nav" id="nav"><a href="../../">Главная</a><a href="../../chapters/" class="active">Читать</a><a href="../../authors/">Авторы</a><a class="nav-dl" href="../../files/EasyToLearn-ru.pdf" download="">Скачать</a><a class="nav-gh" href="https://github.com/easy-to-learn-kz/book" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><span>GitHub</span></a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="chapter-wrap wrap">
+<aside class="toc"></aside>
+<article class="chapter" data-ch="why-do-we-prove">
+<nav class="crumbs"><a href="../../">Главная</a> / <a href="../../chapters/">Оглавление</a></nav>
+<header class="ch-head">
+  <div class="ch-tags"><span class="ch-no">Глава 9</span></div>
+  <h1>Зачем мы доказываем?</h1>
+  <div class="ch-actions">
+    <a class="btn btn-err sm" href="https://github.com/easy-to-learn-kz/book/issues/new?title=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B2%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%B5%20%22%D0%97%D0%B0%D1%87%D0%B5%D0%BC%20%D0%BC%D1%8B%20%D0%B4%D0%BE%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%3F%22&amp;body=%D0%93%D0%BB%D0%B0%D0%B2%D0%B0%3A%20%D0%97%D0%B0%D1%87%D0%B5%D0%BC%20%D0%BC%D1%8B%20%D0%B4%D0%BE%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%3F%0A%D0%A0%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3A%0A%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%3A%0A" rel="noopener"><span class="err-ico" aria-hidden="true">!</span>Сообщить об ошибке</a>
+    <a class="btn btn-ghost sm" href="https://github.com/easy-to-learn-kz/book/blob/main/translations/ru/09_why_do_we_prove.md">Исходник</a>
+  </div>
+</header>
+<div class="prose"><p>Любая задача, которая встретится тебе в математике, просит что-то доказать. Некоторые задачи прямо так и говорят: "Докажите, что...". В других нет ни фразы, ни слова "докажите", но от тебя всё равно ждут, что ты докажешь каждое предложение, которое пишешь. Даже если в задаче сказано "Найдите <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container>", на самом деле она просит: "Найдите все возможные <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></mjx-assistive-mml></mjx-container> при данных условиях и докажите, что других нет". Так почему же математика так помешана на слове "докажи"?</p>
+<p>В древности людям не нужны были доказательства никаких утверждений. Работает, значит пользуемся, какая разница? Мне некогда, я овец развожу, чтобы мои дети не умерли с голоду.</p>
+<p>А вот этому богатому парню было не всё равно. Это Евклид, "отец геометрии". И ему не помешало бы немного света в комнате.</p>
+<p>Его идея была в том, что про любое утверждение можно спросить "почему?", и ответ существует (кроме аксиом), а если ты достаточно умён, ты его найдёшь. Давай попробуем спросить "почему?" про каждое утверждение в этой простой теореме:</p>
+<blockquote><p><strong>Первый признак равенства треугольников.</strong> Даны два треугольника <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi>B</mi><mi>C</mi></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container>, причём <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-msub space="4"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi>B</mi><mo>=</mo><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container>, <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-msub space="4"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mi>C</mi><mo>=</mo><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container>, <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-n"><mjx-c class="mjx-c2220"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mi class="mjx-n" space="4"><mjx-c class="mjx-c2220"></mjx-c></mjx-mi><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mi mathvariant="normal">∠</mi><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container>. Тогда эти треугольники равны.</p>
+<p>Почему? Если наложить второй треугольник на первый так, чтобы точка <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> совпала с точкой <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></mjx-assistive-mml></mjx-container>, отрезок <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub><msub><mi>A</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> лёг на луч <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mi>A</mi></math></mjx-assistive-mml></mjx-container>, а точки <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> оказались по одну сторону от прямой <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi>B</mi></math></mjx-assistive-mml></mjx-container>, то точка <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> совпадёт с точкой <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container>. Это довольно очевидно, но мы всё равно можем спросить "почему?":</p>
+<p>Почему они совпадут? Потому что есть аксиома: "На любом луче от его начала можно отложить только один отрезок, равный данному", а <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="4"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><mi>A</mi><mi>B</mi></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Сторона <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> ляжет на луч <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mi>C</mi></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Почему? Потому что есть аксиома: "От любого луча на плоскости в заданную сторону можно отложить только один угол, равный данному", а <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-n"><mjx-c class="mjx-c2220"></mjx-c></mjx-mi><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mi class="mjx-n" space="4"><mjx-c class="mjx-c2220"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">∠</mi><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mi mathvariant="normal">∠</mi><mi>A</mi><mi>B</mi><mi>C</mi></math></mjx-assistive-mml></mjx-container>.</p>
+<p>Точка <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> совпадёт с точкой <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi></math></mjx-assistive-mml></mjx-container> по той же аксиоме об отрезках, так как <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="4"><mjx-c class="mjx-c1D435 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mi>B</mi><mi>C</mi></math></mjx-assistive-mml></mjx-container>. Стороны <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.045em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container> и <mjx-container class="MathJax" jax="CHTML" style="font-size: 113%; position: relative;"><mjx-math class="MJX-TEX" aria-hidden="true"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D434 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D436 TEX-I"></mjx-c></mjx-mi></mjx-math><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi>C</mi></math></mjx-assistive-mml></mjx-container> совпадут, потому что совпадают их концы. Значит, треугольники совпадают.</p>
+<p>А почему совпадающие треугольники равны? У Евклида на это есть аксиома 7 из первой книги "Начал": "И совмещающиеся друг с другом равны между собой".</p></blockquote>
+<p>Евклид проделал это с каждым утверждением в своём трактате из тринадцати книг, "Началах".</p>
+<p>В первой книге он перечислил аксиомы и основные геометрические фигуры, а потом с их помощью доказывал теоремы и решал задачи. Мы до сих пор пользуемся этой системой, с небольшими изменениями. Аксиомы доказать нельзя, и не нужно. Но во всех остальных случаях ты всегда должен спрашивать себя: "Почему?".</p>
+<blockquote><p>Математическое доказательство — это дедуктивное рассуждение в пользу математического утверждения, показывающее, что исходные допущения логически гарантируют вывод. В рассуждении можно опираться на другие, ранее установленные утверждения, например теоремы, но любое доказательство в принципе можно построить, используя только некоторые основные, исходные допущения, называемые аксиомами, и принятые правила вывода.</p></blockquote>
+<p>Mathematical proof. (2023, June 30). In Wikipedia. <a href="https://en.wikipedia.org/wiki/Mathematical_proof" rel="noopener">https://en.wikipedia.org/wiki/Mathematical_proof</a></p>
+<p>Текст Википедии, лицензия CC BY-SA 4.0, перевод наш</p>
+<p>В науке доказательства нужны, чтобы сообщество могло работать. Этот принцип защищает сообщество от мошенников и ошибок. Учёные решили работать вместе и договорились о правилах для всех: мы соглашаемся, что аксиомы истинны, а всё остальное нужно доказывать с их помощью. Если не хочешь всё доказывать, хорошая новость: не обязан. Но тогда ты не можешь быть частью этого сообщества.</p>
+</div>
+<nav class="pager"><a class="prev" href="../../chapters/divisibility/"><small>← Назад</small>Основы теории чисел</a><a class="next" href="../../chapters/knights-and-knaves/"><small>Дальше →</small>Рыцари и лжецы</a></nav>
+</article></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img class="hexlogo" src="../../img/logo.svg" width="36" height="36" alt=""><b>Easy to Learn</b></div>
+    <div class="foot-cols">
+      <div><b>Книга</b><a href="../../chapters/">Оглавление</a><a href="../../authors/">Авторы</a><a href="../../files/EasyToLearn-ru.pdf" download="">Скачать PDF</a></div>
+      <div><b>Вместе</b><a href="https://github.com/easy-to-learn-kz/book">Репозиторий</a><a href="https://github.com/easy-to-learn-kz/book/issues">Ошибки и идеи</a><a href="https://github.com/easy-to-learn-kz/book/blob/main/CONTRIBUTING.md">Как помочь</a></div>
+    </div>
+    <p class="lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="license">CC BY-SA 4.0</a> · © 2026 Өтеу Қуаныш и авторы глав</p>
+  </div>
+</footer>
+<script src="../../assets/app.js?v=2612191642" defer=""></script>
+<style>.pl{display:none}</style>
+
+
+</body></html>
