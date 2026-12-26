@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="115.39pt" height="58.69pt" viewBox="0 0 115.39 58.69">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0 L 114.785156 0 L 114.785156 58.382812 L 0 58.382812 Z M 0 0 "/>
+</clipPath>
+</defs>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 10.013595 293.483326 L 293.457243 293.483326 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 293.457243 293.483326 L 293.457243 10.000409 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 576.940159 293.483326 L 576.940159 10.000409 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 576.940159 293.483326 L 860.383807 293.483326 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 860.383807 293.483326 L 860.383807 10.000409 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 10.013595 10.000409 L 10.013595 576.926974 L 293.457243 576.926974 L 293.457243 293.483326 L 576.940159 293.483326 L 576.940159 576.926974 L 860.383807 576.926974 L 860.383807 293.483326 L 1143.866724 293.483326 L 1143.866724 10.000409 Z M 10.013595 10.000409 " transform="matrix(0.0994741, 0, 0, -0.0994741, 0.000000000000002665, 58.381501)"/>
+</g>
+</svg>
